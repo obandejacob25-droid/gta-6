@@ -110,7 +110,9 @@ function closeHintOnBackground(e) {
 }
 
 function continueToPartner() {
-  const url = 'https://unlock-content.site/sl/65pd8';
+  // For safety the site no longer redirects to third-party offerwalls.
+  // Open an internal placeholder page that explains the partner flow.
+  const url = 'partners.html';
   try {
     window.open(url, '_blank', 'noopener');
   } catch (err) {
@@ -131,6 +133,9 @@ function initVideoControls() {
       video.pause();
     }
   }
+
+  // Expose togglePlay to global scope so inline handlers (if present) work and for debugging.
+  window.togglePlay = togglePlay;
 
   video.addEventListener('play', () => frame.classList.add('playing'));
   video.addEventListener('pause', () => frame.classList.remove('playing'));
